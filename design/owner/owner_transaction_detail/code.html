@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction Detail — BuyBuy Owner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0EA5E9',
+        'on-primary': '#0F172A',
+        'primary-hover': '#0284C7',
+        'primary-dark': '#0369A1',
+        'on-primary-dark': '#FFFFFF',
+        'accent': '#38BDF8',
+        'primary-light': '#BAE6FD',
+        'primary-surface': '#F0F9FF',
+        'on-primary-surface': '#0369A1',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-container': '#F8FAFC',
+        'on-surface-container': '#0F172A',
+        'text-secondary': '#64748B',
+        'border': '#E2E8F0',
+        'outline': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#052E16',
+        'success-surface': '#F0FDF4',
+        'on-success-surface': '#15803D',
+        'warning': '#D97706',
+        'on-warning': '#451A03',
+        'warning-surface': '#FFFBEB',
+        'on-warning-surface': '#B45309',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-surface': '#FEF2F2',
+        'on-error-surface': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface-container text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Demo Role Switcher Bar -->
+  <div class="bg-surface border-b border-border px-lg lg:px-xl py-sm">
+    <div class="flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="font-label text-label-sm px-sm py-xs rounded-full bg-primary-surface text-on-primary-surface">Demo Preview (Prototype Only)</span>
+        <span class="font-body text-body-sm text-text-secondary">Business Owner · BuyBuy Official Store</span>
+      </div>
+      <div class="flex items-center gap-xs flex-wrap" role="group" aria-label="Role switcher">
+        <a href="../customer-homepage/CustomerHomepage.html" class="px-md py-xs rounded font-label text-label-md text-text-secondary hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">Customer</a>
+        <a href="../seller-dashboard/SellerDashboard.html" class="px-md py-xs rounded font-label text-label-md text-text-secondary hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">Store Admin</a>
+        <a href="../admin-dashboard/AdminDashboard.html" class="px-md py-xs rounded font-label text-label-md bg-primary-dark text-on-primary-dark">Owner</a>
+        <a href="../auth-login/AuthLogin.html" class="px-md py-xs rounded font-label text-label-md text-text-secondary hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-1 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex w-64 bg-surface border-r border-border flex-col shrink-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-lg border-b border-border flex items-center gap-sm">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#F0F9FF"></rect>
+          <path d="M12 13V11C12 7.68629 14.6863 5 18 5C21.3137 5 24 7.68629 24 11V13" stroke="#0EA5E9" stroke-width="2.2" stroke-linecap="round"></path>
+          <rect x="8" y="12" width="20" height="18" rx="4" fill="#0EA5E9"></rect>
+          <path d="M15 16.5H18.5C19.8807 16.5 21 17.5074 21 18.75C21 19.65 20.41 20.42 19.55 20.76C20.58 21.08 21.3 21.95 21.3 23C21.3 24.3807 20.11 25.5 18.65 25.5H15V16.5Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"></path>
+          <path d="M15 20.9H18.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-surface leading-tight">BuyBuy</span>
+          <span class="font-label text-label-sm text-text-secondary">Business Owner</span>
+        </div>
+      </div>
+
+      <nav aria-label="Owner navigation" class="p-md flex flex-col gap-xs flex-1">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Overview</span></a>
+        <a href="../owner-sales-analytics/OwnerSalesAnalytics.html" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Sales Analytics</span></a>
+        <a href="../owner-financial-reports/OwnerFinancialReports.html" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Financial Reports</span></a>
+        <a href="../owner-expenses/OwnerExpenses.html" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="wallet" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Expenses</span></a>
+        <a href="../admin-transactions/AdminTransactions.html" aria-current="page" class="flex items-center gap-md h-11 px-md rounded bg-primary-surface text-on-primary-surface font-label text-label-lg"><i data-lucide="credit-card" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Transactions</span></a>
+        <a href="../owner-inventory/OwnerInventory.html" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="boxes" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Inventory</span></a>
+        <a href="../admin-products/AdminProducts.html" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="package" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Products</span></a>
+        <a href="../admin-categories/AdminCategories.html" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="tags" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Categories</span></a>
+        <a href="../admin-orders/AdminOrders.html" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="shopping-bag" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Orders</span></a>
+        <a href="../admin-users/AdminUsers.html" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Admins &amp; Users</span></a>
+        <a href="../admin-audit-logs/AdminAuditLogs.html" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="shield-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Audit Logs</span></a>
+        <a href="../admin-settings/AdminSettings.html" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Store Settings</span></a>
+      </nav>
+      <div class="mt-auto p-md border-t border-border flex flex-col gap-xs">
+        <a href="../customer-homepage/CustomerHomepage.html" class="flex items-center justify-center gap-sm h-11 px-md rounded border border-border bg-surface text-on-surface hover:bg-surface-container font-label text-label-lg"><i data-lucide="external-link" class="w-4 h-4 text-primary-dark" aria-hidden="true"></i><span>View Storefront</span></a>
+        <a href="../auth-login/AuthLogin.html" class="flex items-center justify-center gap-sm h-11 px-md rounded text-text-secondary hover:bg-error-surface hover:text-on-error-surface font-label text-label-lg"><i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-surface border-b border-border px-xl flex items-center justify-between gap-lg">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-sm text-body-md">
+          <a href="../admin-transactions/AdminTransactions.html" class="inline-flex items-center gap-xs text-text-secondary hover:text-on-surface">
+            <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Transactions</span>
+          </a>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-text-secondary" aria-hidden="true"></i>
+          <span class="font-mono text-mono-md text-on-surface">PAY-992184</span>
+        </nav>
+        <a href="../owner-profile/OwnerProfile.html" class="flex items-center gap-sm hover:opacity-80">
+          <div class="w-9 h-9 rounded-full bg-primary-dark text-on-primary-dark font-label text-label-md flex items-center justify-center">HW</div>
+          <div class="hidden sm:flex flex-col">
+            <span class="font-label text-label-md text-on-surface leading-tight">Hendro Wijaya</span>
+            <span class="font-body text-body-sm text-text-secondary">Business Owner</span>
+          </div>
+        </a>
+      </header>
+
+      <main class="flex-1 p-xl lg:p-2xl flex flex-col gap-xl">
+        <section class="p-xl rounded-md border border-border bg-surface flex flex-wrap items-center justify-between gap-md">
+          <div>
+            <div class="flex items-center gap-sm">
+              <h1 class="font-headline text-headline-md text-on-surface font-mono">PAY-992184</h1>
+              <span class="px-sm py-xs rounded-full bg-success-surface text-on-success-surface font-label text-label-sm">Settled</span>
+            </div>
+            <p class="text-body-sm text-text-secondary mt-xs">BuyBuy Official Store Payment Gateway · Settled on 11 Dec 2026, 14:20 WIB</p>
+          </div>
+          <a href="../admin-order-detail/AdminOrderDetail.html" class="h-11 px-lg inline-flex items-center rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-container">View Order INV-20261211-8841</a>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+          <section class="p-xl rounded-md border border-border bg-surface flex flex-col gap-lg">
+            <h2 class="font-title text-title-lg text-on-surface">Payment Gateway Record</h2>
+            <dl class="grid grid-cols-2 gap-lg">
+              <div><dt class="text-body-sm text-text-secondary">Payment Reference</dt><dd class="font-mono text-mono-md text-on-surface mt-xs">PAY-992184</dd></div>
+              <div><dt class="text-body-sm text-text-secondary">Gateway Provider</dt><dd class="font-label text-label-lg text-on-surface mt-xs">BuyBuy Pay (VA)</dd></div>
+              <div><dt class="text-body-sm text-text-secondary">Payment Method</dt><dd class="font-label text-label-lg text-on-surface mt-xs">BCA Virtual Account</dd></div>
+              <div><dt class="text-body-sm text-text-secondary">Virtual Account #</dt><dd class="font-mono text-mono-md text-on-surface mt-xs">8801 0812 8490 3310</dd></div>
+              <div><dt class="text-body-sm text-text-secondary">Gross Paid</dt><dd class="font-headline text-headline-md text-on-surface tabular-nums mt-xs">Rp 303.000</dd></div>
+              <div><dt class="text-body-sm text-text-secondary">Currency</dt><dd class="font-label text-label-lg text-on-surface mt-xs">IDR</dd></div>
+            </dl>
+          </section>
+
+          <section class="p-xl rounded-md border border-border bg-surface flex flex-col gap-lg">
+            <h2 class="font-title text-title-lg text-on-surface">Settlement &amp; Customer</h2>
+            <div class="p-md rounded border border-border bg-surface-container flex flex-col gap-xs text-body-md">
+              <div class="flex justify-between"><span class="text-text-secondary">Gross Amount</span><span class="tabular-nums text-on-surface">Rp 303.000</span></div>
+              <div class="flex justify-between"><span class="text-text-secondary">Gateway Fee (BCA VA)</span><span class="tabular-nums text-on-surface">- Rp 4.000</span></div>
+              <div class="flex justify-between pt-xs border-t border-border font-title text-title-md"><span class="text-on-surface">Net Store Settlement</span><span class="tabular-nums text-on-success-surface">Rp 299.000</span></div>
+            </div>
+            <div class="p-md rounded border border-border bg-surface-container flex items-center justify-between">
+              <div><p class="text-body-sm text-text-secondary">Customer</p><p class="font-label text-label-lg text-on-surface">Nadia Kusuma (nadia.kusuma@buybuy.id)</p></div>
+              <a href="../admin-user-detail/AdminUserDetail.html" class="font-label text-label-md text-on-primary-surface hover:underline">Profile</a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

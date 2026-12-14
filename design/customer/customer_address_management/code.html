@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Addresses — BuyBuy Store</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0EA5E9',
+        'on-primary': '#0F172A',
+        'primary-hover': '#0284C7',
+        'primary-dark': '#0369A1',
+        'on-primary-dark': '#FFFFFF',
+        'accent': '#38BDF8',
+        'primary-light': '#BAE6FD',
+        'primary-surface': '#F0F9FF',
+        'on-primary-surface': '#0369A1',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-container': '#F8FAFC',
+        'on-surface-container': '#0F172A',
+        'text-secondary': '#64748B',
+        'border': '#E2E8F0',
+        'outline': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#052E16',
+        'success-surface': '#F0FDF4',
+        'on-success-surface': '#15803D',
+        'warning': '#D97706',
+        'on-warning': '#451A03',
+        'warning-surface': '#FFFBEB',
+        'on-warning-surface': '#B45309',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-surface': '#FEF2F2',
+        'on-error-surface': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-container text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Demo Role Switcher Bar -->
+  <div class="bg-surface border-b border-border px-lg lg:px-xl py-sm">
+    <div class="max-w-[1280px] mx-auto flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="font-label text-label-sm px-sm py-xs rounded-full bg-primary-surface text-on-primary-surface">Demo Preview</span>
+        <span class="font-body text-body-sm text-text-secondary">Customer Account · Address Management</span>
+      </div>
+      <div class="flex items-center gap-xs" role="group" aria-label="Role switcher">
+        <a href="../customer-homepage/CustomerHomepage.html" class="px-md py-xs rounded font-label text-label-md bg-primary-dark text-on-primary-dark">Customer</a>
+        <a href="../seller-dashboard/SellerDashboard.html" class="px-md py-xs rounded font-label text-label-md text-text-secondary hover:bg-surface-container hover:text-on-surface">Store Admin</a>
+        <a href="../admin-dashboard/AdminDashboard.html" class="px-md py-xs rounded font-label text-label-md text-text-secondary hover:bg-surface-container hover:text-on-surface">Owner</a>
+        <a href="../auth-login/AuthLogin.html" class="px-md py-xs rounded font-label text-label-md text-text-secondary hover:bg-surface-container hover:text-on-surface">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-30 bg-surface border-b border-border">
+    <div class="max-w-[1280px] mx-auto px-lg lg:px-xl h-[72px] flex items-center justify-between gap-lg">
+      <a href="../customer-homepage/CustomerHomepage.html" class="flex items-center gap-sm shrink-0">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#F0F9FF"></rect>
+          <path d="M12 13V11C12 7.68629 14.6863 5 18 5C21.3137 5 24 7.68629 24 11V13" stroke="#0EA5E9" stroke-width="2.2" stroke-linecap="round"></path>
+          <rect x="8" y="12" width="20" height="18" rx="4" fill="#0EA5E9"></rect>
+          <path d="M15 16.5H18.5C19.8807 16.5 21 17.5074 21 18.75C21 19.65 20.41 20.42 19.55 20.76C20.58 21.08 21.3 21.95 21.3 23C21.3 24.3807 20.11 25.5 18.65 25.5H15V16.5Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"></path>
+          <path d="M15 20.9H18.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-headline text-title-lg text-on-surface tracking-tight">BuyBuy</span>
+      </a>
+      <a href="../customer-homepage/CustomerHomepage.html" class="h-11 px-lg rounded border border-border bg-surface text-on-surface hover:bg-surface-container font-label text-label-lg inline-flex items-center">Storefront</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-lg lg:px-xl py-xl flex flex-col lg:flex-row gap-xl items-start">
+    <!-- My Account Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 rounded-md border border-border bg-surface p-md flex flex-col gap-xs">
+      <div class="p-md border-b border-border flex items-center gap-md mb-xs">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6AJJKGAOLt50BYksmoDC6mDemRrZuTFBSxO-ID9It36HK1V2tDtixbTWHz-dCgjG5vmzwFOZ3PbbPXFzeE7qZMdFa9ej2GCBUf-ghZMU8dxSxytW-LzWKPUTJJDE0ByG3wXxKQEr_4xGWaEu8NWYsf277DvhO3ywsFpMF8-PsIKsVMn9nD7rlFcelrTuqbhv4L_F4CkvbDGGC-dlYE45IGLUCbqPcLWqHFBHHZASh-c86nbs" alt="Nadia Kusuma" class="w-11 h-11 rounded-full object-cover border border-border">
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-on-surface truncate">Nadia Kusuma</span>
+          <span class="text-body-sm text-text-secondary truncate">Verified Member</span>
+        </div>
+      </div>
+      <nav aria-label="Account navigation" class="flex flex-col gap-xs">
+        <a href="../customer-profile/CustomerProfile.html" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="user" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>My Profile</span></a>
+        <a href="../customer-addresses/CustomerAddresses.html" aria-current="page" class="flex items-center gap-md h-11 px-md rounded bg-primary-surface text-on-primary-surface font-label text-label-lg"><i data-lucide="map-pin" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>My Addresses</span></a>
+        <a href="../customer-orders/CustomerOrders.html" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="shopping-bag" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>My Orders</span></a>
+        <a href="../customer-profile/CustomerProfile.html#change-password" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="lock" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Change Password</span></a>
+        <a href="../customer-notifications/CustomerNotifications.html" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="bell" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Notifications</span></a>
+        <a href="../auth-login/AuthLogin.html" class="flex items-center gap-md h-11 px-md rounded text-on-error-surface hover:bg-error-surface font-label text-label-lg mt-xs border-t border-border pt-xs"><i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Logout</span></a>
+      </nav>
+    </aside>
+
+    <!-- Address List -->
+    <div class="flex-1 w-full flex flex-col gap-xl">
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Shipping Addresses</h1>
+          <p class="text-body-md text-text-secondary">Manage your saved Indonesian delivery addresses.</p>
+        </div>
+        <button type="button" id="btn-add-addr" class="h-11 px-xl rounded bg-primary-dark text-on-primary-dark hover:bg-primary-hover font-label text-label-lg inline-flex items-center gap-sm">
+          <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Add New Address</span>
+        </button>
+      </div>
+
+      <div id="addr-list" class="flex flex-col gap-lg">
+        <article class="addr-card rounded-md border-2 border-primary bg-surface p-xl flex flex-wrap items-start justify-between gap-lg">
+          <div class="flex flex-col gap-xs max-w-xl">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="font-title text-title-md text-on-surface">Nadia Kusuma</span>
+              <span class="px-sm py-0.5 rounded-full bg-primary-surface text-on-primary-surface font-label text-label-sm">Home</span>
+              <span class="px-sm py-0.5 rounded-full bg-success-surface text-on-success-surface font-label text-label-sm">Default</span>
+            </div>
+            <span class="text-body-sm text-text-secondary">+62 812-8840-1129</span>
+            <p class="text-body-md text-text-secondary">Jl. Kemang Raya No. 45B, Bangka, Mampang Prapatan, Kota Jakarta Selatan, DKI Jakarta 12730</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" class="btn-edit-addr h-9 px-md rounded border border-border bg-surface text-on-surface hover:bg-surface-container font-label text-label-md">Edit</button>
+          </div>
+        </article>
+
+        <article class="addr-card rounded-md border border-border bg-surface p-xl flex flex-wrap items-start justify-between gap-lg">
+          <div class="flex flex-col gap-xs max-w-xl">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="font-title text-title-md text-on-surface">Nadia Kusuma</span>
+              <span class="px-sm py-0.5 rounded-full bg-surface-container text-text-secondary font-label text-label-sm">Office</span>
+            </div>
+            <span class="text-body-sm text-text-secondary">+62 812-8840-1129</span>
+            <p class="text-body-md text-text-secondary">Menara Sudirman Lt. 12, Jl. Jend. Sudirman Kav. 60, Senayan, Kebayoran Baru, Kota Jakarta Selatan, DKI Jakarta 12190</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" class="h-9 px-md rounded border border-border bg-surface text-primary-dark hover:bg-primary-surface font-label text-label-md">Set as Default</button>
+            <button type="button" class="btn-edit-addr h-9 px-md rounded border border-border bg-surface text-on-surface hover:bg-surface-container font-label text-label-md">Edit</button>
+            <button type="button" class="btn-del-addr h-9 px-md rounded border border-border bg-surface text-on-error-surface hover:bg-error-surface font-label text-label-md">Delete</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add / Edit Address Dialog -->
+  <div id="addr-dialog" hidden class="fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-lg" role="dialog" aria-modal="true" aria-labelledby="addr-dialog-title">
+    <form id="addr-form" class="w-full max-w-lg rounded-md border border-border bg-surface p-xl flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h2 id="addr-dialog-title" class="font-title text-title-lg text-on-surface">Add Shipping Address</h2>
+        <button type="button" id="addr-dlg-close" aria-label="Close" class="w-9 h-9 rounded border border-border flex items-center justify-center"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+        <input id="f-rec" type="text" required placeholder="Recipient Name" class="h-11 px-md rounded border border-border bg-surface text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <input id="f-phone" type="tel" required placeholder="Phone Number (+62...)" class="h-11 px-md rounded border border-border bg-surface text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <input id="f-prov" type="text" required placeholder="Province (e.g., DKI Jakarta)" class="h-11 px-md rounded border border-border bg-surface text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <input id="f-city" type="text" required placeholder="City / Regency" class="h-11 px-md rounded border border-border bg-surface text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <input id="f-dist" type="text" required placeholder="District (Kecamatan)" class="h-11 px-md rounded border border-border bg-surface text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <input id="f-zip" type="text" required placeholder="Postal Code" class="h-11 px-md rounded border border-border bg-surface text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      </div>
+      <input id="f-label" type="text" placeholder="Address Label (Home, Office, etc.)" class="h-11 px-md rounded border border-border bg-surface text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <textarea id="f-detail" rows="2" required placeholder="Detailed street address, building, house number..." class="p-md rounded border border-border bg-surface text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+      <label class="inline-flex items-center gap-sm text-body-md">
+        <input type="checkbox" class="w-4 h-4 rounded border-border text-primary-dark focus:ring-primary">
+        <span>Set as default shipping address</span>
+      </label>
+      <div class="flex justify-end gap-sm pt-sm border-t border-border">
+        <button type="button" id="addr-dlg-cancel" class="h-11 px-lg rounded border border-border bg-surface text-on-surface font-label text-label-lg">Cancel</button>
+        <button type="submit" class="h-11 px-xl rounded bg-primary-dark text-on-primary-dark hover:bg-primary-hover font-label text-label-lg">Save Address</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const dlg = document.getElementById('addr-dialog');
+    document.getElementById('btn-add-addr').addEventListener('click', () => {
+      document.getElementById('addr-dialog-title').textContent = 'Add Shipping Address';
+      dlg.hidden = false;
+    });
+    document.querySelectorAll('.btn-edit-addr').forEach(b => b.addEventListener('click', () => {
+      document.getElementById('addr-dialog-title').textContent = 'Edit Shipping Address';
+      dlg.hidden = false;
+    }));
+    document.querySelectorAll('.btn-del-addr').forEach(b => b.addEventListener('click', () => {
+      b.closest('.addr-card').remove();
+    }));
+    document.getElementById('addr-dlg-close').addEventListener('click', () => { dlg.hidden = true; });
+    document.getElementById('addr-dlg-cancel').addEventListener('click', () => { dlg.hidden = true; });
+    document.getElementById('addr-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      dlg.hidden = true;
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Notifications — BuyBuy Store</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0EA5E9',
+        'on-primary': '#0F172A',
+        'primary-hover': '#0284C7',
+        'primary-dark': '#0369A1',
+        'on-primary-dark': '#FFFFFF',
+        'accent': '#38BDF8',
+        'primary-light': '#BAE6FD',
+        'primary-surface': '#F0F9FF',
+        'on-primary-surface': '#0369A1',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-container': '#F8FAFC',
+        'on-surface-container': '#0F172A',
+        'text-secondary': '#64748B',
+        'border': '#E2E8F0',
+        'outline': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#052E16',
+        'success-surface': '#F0FDF4',
+        'on-success-surface': '#15803D',
+        'warning': '#D97706',
+        'on-warning': '#451A03',
+        'warning-surface': '#FFFBEB',
+        'on-warning-surface': '#B45309',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-surface': '#FEF2F2',
+        'on-error-surface': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-container text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Demo Role Switcher Bar -->
+  <div class="bg-surface border-b border-border px-lg lg:px-xl py-sm">
+    <div class="max-w-[1280px] mx-auto flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="font-label text-label-sm px-sm py-xs rounded-full bg-primary-surface text-on-primary-surface">Demo Preview</span>
+        <span class="font-body text-body-sm text-text-secondary">Customer Account · Notifications</span>
+      </div>
+      <div class="flex items-center gap-xs" role="group" aria-label="Role switcher">
+        <a href="../customer-homepage/CustomerHomepage.html" class="px-md py-xs rounded font-label text-label-md bg-primary-dark text-on-primary-dark">Customer</a>
+        <a href="../seller-dashboard/SellerDashboard.html" class="px-md py-xs rounded font-label text-label-md text-text-secondary hover:bg-surface-container hover:text-on-surface">Store Admin</a>
+        <a href="../admin-dashboard/AdminDashboard.html" class="px-md py-xs rounded font-label text-label-md text-text-secondary hover:bg-surface-container hover:text-on-surface">Owner</a>
+        <a href="../auth-login/AuthLogin.html" class="px-md py-xs rounded font-label text-label-md text-text-secondary hover:bg-surface-container hover:text-on-surface">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-30 bg-surface border-b border-border">
+    <div class="max-w-[1280px] mx-auto px-lg lg:px-xl h-[72px] flex items-center justify-between gap-lg">
+      <a href="../customer-homepage/CustomerHomepage.html" class="flex items-center gap-sm shrink-0">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#F0F9FF"></rect>
+          <path d="M12 13V11C12 7.68629 14.6863 5 18 5C21.3137 5 24 7.68629 24 11V13" stroke="#0EA5E9" stroke-width="2.2" stroke-linecap="round"></path>
+          <rect x="8" y="12" width="20" height="18" rx="4" fill="#0EA5E9"></rect>
+          <path d="M15 16.5H18.5C19.8807 16.5 21 17.5074 21 18.75C21 19.65 20.41 20.42 19.55 20.76C20.58 21.08 21.3 21.95 21.3 23C21.3 24.3807 20.11 25.5 18.65 25.5H15V16.5Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"></path>
+          <path d="M15 20.9H18.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-headline text-title-lg text-on-surface tracking-tight">BuyBuy</span>
+      </a>
+      <a href="../customer-homepage/CustomerHomepage.html" class="h-11 px-lg rounded border border-border bg-surface text-on-surface hover:bg-surface-container font-label text-label-lg inline-flex items-center">Storefront</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-lg lg:px-xl py-xl flex flex-col lg:flex-row gap-xl items-start">
+    <!-- My Account Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 rounded-md border border-border bg-surface p-md flex flex-col gap-xs">
+      <div class="p-md border-b border-border flex items-center gap-md mb-xs">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6AJJKGAOLt50BYksmoDC6mDemRrZuTFBSxO-ID9It36HK1V2tDtixbTWHz-dCgjG5vmzwFOZ3PbbPXFzeE7qZMdFa9ej2GCBUf-ghZMU8dxSxytW-LzWKPUTJJDE0ByG3wXxKQEr_4xGWaEu8NWYsf277DvhO3ywsFpMF8-PsIKsVMn9nD7rlFcelrTuqbhv4L_F4CkvbDGGC-dlYE45IGLUCbqPcLWqHFBHHZASh-c86nbs" alt="Nadia Kusuma" class="w-11 h-11 rounded-full object-cover border border-border">
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-on-surface truncate">Nadia Kusuma</span>
+          <span class="text-body-sm text-text-secondary truncate">Verified Member</span>
+        </div>
+      </div>
+      <nav aria-label="Account navigation" class="flex flex-col gap-xs">
+        <a href="../customer-profile/CustomerProfile.html" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="user" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>My Profile</span></a>
+        <a href="../customer-addresses/CustomerAddresses.html" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="map-pin" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>My Addresses</span></a>
+        <a href="../customer-orders/CustomerOrders.html" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="shopping-bag" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>My Orders</span></a>
+        <a href="../customer-profile/CustomerProfile.html#change-password" class="flex items-center gap-md h-11 px-md rounded text-text-secondary hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="lock" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Change Password</span></a>
+        <a href="../customer-notifications/CustomerNotifications.html" aria-current="page" class="flex items-center gap-md h-11 px-md rounded bg-primary-surface text-on-primary-surface font-label text-label-lg"><i data-lucide="bell" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Notifications</span></a>
+        <a href="../auth-login/AuthLogin.html" class="flex items-center gap-md h-11 px-md rounded text-on-error-surface hover:bg-error-surface font-label text-label-lg mt-xs border-t border-border pt-xs"><i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Logout</span></a>
+      </nav>
+    </aside>
+
+    <!-- Notifications Content -->
+    <div class="flex-1 w-full flex flex-col gap-xl">
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Notifications</h1>
+          <p class="text-body-md text-text-secondary">Order status updates, payment confirmations, and delivery alerts.</p>
+        </div>
+        <button type="button" id="cn-mark-all" class="h-11 px-lg rounded border border-border bg-surface text-on-surface hover:bg-surface-container font-label text-label-lg">Mark All as Read</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-xs border-b border-border pb-md" role="tablist">
+        <button type="button" class="cn-tab h-9 px-md rounded font-label text-label-md bg-primary-surface text-on-primary-surface" data-filter="all">All</button>
+        <button type="button" class="cn-tab h-9 px-md rounded font-label text-label-md text-text-secondary hover:bg-surface" data-filter="unread">Unread</button>
+        <button type="button" class="cn-tab h-9 px-md rounded font-label text-label-md text-text-secondary hover:bg-surface" data-filter="payment">Payments</button>
+        <button type="button" class="cn-tab h-9 px-md rounded font-label text-label-md text-text-secondary hover:bg-surface" data-filter="order">Orders &amp; Shipments</button>
+      </div>
+
+      <section class="rounded-md border border-border bg-surface divide-y divide-border overflow-hidden">
+        <article class="cn-item p-lg flex flex-wrap items-center justify-between gap-md bg-primary-surface/40" data-cat="order" data-unread="true">
+          <div class="flex items-center gap-md">
+            <span class="w-10 h-10 rounded-full bg-primary-surface text-on-primary-surface flex items-center justify-center shrink-0"><i data-lucide="truck" class="w-5 h-5" aria-hidden="true"></i></span>
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span class="cn-dot w-2 h-2 rounded-full bg-primary shrink-0"></span>
+                <h2 class="font-label text-label-lg text-on-surface">Package In Transit · INV-20261210-8790</h2>
+              </div>
+              <p class="text-body-md text-text-secondary">Your SiCepat REG shipment has arrived at Surabaya Hub.</p>
+              <span class="text-body-sm text-text-secondary">11 Dec 2026, 08:15 WIB</span>
+            </div>
+          </div>
+          <a href="../customer-order-detail/CustomerOrderDetail.html" class="h-9 px-md rounded border border-border bg-surface text-on-surface hover:bg-surface-container font-label text-label-md inline-flex items-center">Track Order</a>
+        </article>
+
+        <article class="cn-item p-lg flex flex-wrap items-center justify-between gap-md bg-primary-surface/40" data-cat="payment" data-unread="true">
+          <div class="flex items-center gap-md">
+            <span class="w-10 h-10 rounded-full bg-warning-surface text-on-warning-surface flex items-center justify-center shrink-0"><i data-lucide="clock" class="w-5 h-5" aria-hidden="true"></i></span>
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span class="cn-dot w-2 h-2 rounded-full bg-primary shrink-0"></span>
+                <h2 class="font-label text-label-lg text-on-surface">Payment Expiration Reminder · INV-20261211-8850</h2>
+              </div>
+              <p class="text-body-md text-text-secondary">Complete your Rp 378.000 BCA Virtual Account transfer before expiration.</p>
+              <span class="text-body-sm text-text-secondary">11 Dec 2026, 15:15 WIB</span>
+            </div>
+          </div>
+          <a href="../customer-payment/CustomerPayment.html" class="h-9 px-md rounded bg-primary-dark text-on-primary-dark hover:bg-primary-hover font-label text-label-md inline-flex items-center">Pay Now</a>
+        </article>
+
+        <article class="cn-item p-lg flex flex-wrap items-center justify-between gap-md" data-cat="order" data-unread="false">
+          <div class="flex items-center gap-md">
+            <span class="w-10 h-10 rounded-full bg-success-surface text-on-success-surface flex items-center justify-center shrink-0"><i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i></span>
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-label text-label-lg text-on-surface">Order Completed · INV-20261208-8612</h2>
+              <p class="text-body-md text-text-secondary">Thank you for confirming receipt of Pour-Over Ceramic Dripper V60 Set.</p>
+              <span class="text-body-sm text-text-secondary">09 Dec 2026, 16:40 WIB</span>
+            </div>
+          </div>
+          <a href="../customer-review/CustomerReview.html" class="h-9 px-md rounded border border-border bg-surface text-on-surface hover:bg-surface-container font-label text-label-md inline-flex items-center">Write Review</a>
+        </article>
+      </section>
+
+      <div id="cn-empty" hidden class="rounded-md border border-border bg-surface p-2xl text-center">
+        <p class="font-title text-title-md text-on-surface">All caught up! No unread notifications.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.cn-tab');
+    const items = Array.from(document.querySelectorAll('.cn-item'));
+    const emptyEl = document.getElementById('cn-empty');
+    let cur = 'all';
+
+    function render() {
+      let vis = 0;
+      items.forEach(i => {
+        const ok = cur === 'all' ? true : cur === 'unread' ? i.dataset.unread === 'true' : i.dataset.cat === cur;
+        i.hidden = !ok;
+        if (ok) vis++;
+      });
+      emptyEl.hidden = vis > 0;
+    }
+    tabs.forEach(t => t.addEventListener('click', () => {
+      cur = t.dataset.filter;
+      tabs.forEach(b => b.className = b === t
+        ? 'cn-tab h-9 px-md rounded font-label text-label-md bg-primary-surface text-on-primary-surface'
+        : 'cn-tab h-9 px-md rounded font-label text-label-md text-text-secondary hover:bg-surface');
+      render();
+    }));
+    document.getElementById('cn-mark-all').addEventListener('click', () => {
+      items.forEach(i => {
+        i.dataset.unread = 'false';
+        i.classList.remove('bg-primary-surface/40');
+        const dot = i.querySelector('.cn-dot');
+        if (dot) dot.hidden = true;
+      });
+      render();
+    });
+  </script>
+
+
+</body></html>
