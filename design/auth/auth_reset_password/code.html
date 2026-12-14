@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reset Password — BuyBuy Store</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0EA5E9',
+        'on-primary': '#0F172A',
+        'primary-hover': '#0284C7',
+        'primary-dark': '#0369A1',
+        'on-primary-dark': '#FFFFFF',
+        'accent': '#38BDF8',
+        'primary-light': '#BAE6FD',
+        'primary-surface': '#F0F9FF',
+        'on-primary-surface': '#0369A1',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-container': '#F8FAFC',
+        'on-surface-container': '#0F172A',
+        'text-secondary': '#64748B',
+        'border': '#E2E8F0',
+        'outline': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#052E16',
+        'success-surface': '#F0FDF4',
+        'on-success-surface': '#15803D',
+        'warning': '#D97706',
+        'on-warning': '#451A03',
+        'warning-surface': '#FFFBEB',
+        'on-warning-surface': '#B45309',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-surface': '#FEF2F2',
+        'on-error-surface': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-container text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="bg-surface border-b border-border px-lg lg:px-xl py-md">
+    <div class="max-w-[1280px] mx-auto flex flex-wrap items-center justify-between gap-md">
+      <a href="../customer-homepage/CustomerHomepage.html" class="flex items-center gap-sm">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#F0F9FF"></rect>
+          <path d="M12 13V11C12 7.68629 14.6863 5 18 5C21.3137 5 24 7.68629 24 11V13" stroke="#0EA5E9" stroke-width="2.2" stroke-linecap="round"></path>
+          <rect x="8" y="12" width="20" height="18" rx="4" fill="#0EA5E9"></rect>
+          <path d="M15 16.5H18.5C19.8807 16.5 21 17.5074 21 18.75C21 19.65 20.41 20.42 19.55 20.76C20.58 21.08 21.3 21.95 21.3 23C21.3 24.3807 20.11 25.5 18.65 25.5H15V16.5Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"></path>
+          <path d="M15 20.9H18.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-headline text-title-lg text-on-surface">BuyBuy</span>
+      </a>
+      <a href="../auth-login/AuthLogin.html" class="inline-flex items-center gap-xs font-label text-label-lg text-on-primary-surface hover:underline">
+        <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+        <span>Back to Sign In</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center p-lg lg:p-2xl">
+    <section id="rp-card" class="w-full max-w-[440px] bg-surface border border-border rounded-md p-xl lg:p-2xl flex flex-col gap-xl">
+      <div class="flex flex-col gap-xs text-center items-center">
+        <h1 class="font-headline text-headline-md text-on-surface">Set a new password</h1>
+        <p class="font-body text-body-md text-text-secondary">Choose a strong password for your BuyBuy account.</p>
+      </div>
+
+      <div id="rp-error" hidden class="p-md rounded border border-error bg-error-surface text-on-error-surface text-body-sm">
+        Passwords must match and be at least 6 characters.
+      </div>
+
+      <form id="rp-form" class="flex flex-col gap-lg">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface">New Password</span>
+          <input id="rp-pw1" type="password" required placeholder="Minimum 6 characters" class="h-11 w-full px-md rounded border border-border bg-surface text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface">Confirm New Password</span>
+          <input id="rp-pw2" type="password" required placeholder="Re-enter new password" class="h-11 w-full px-md rounded border border-border bg-surface text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <button type="submit" class="inline-flex items-center justify-center h-11 w-full px-xl rounded bg-primary-dark text-on-primary-dark hover:bg-primary-hover font-label text-label-lg">Reset Password</button>
+      </form>
+    </section>
+
+    <section id="rp-success" hidden class="w-full max-w-[440px] bg-surface border border-border rounded-md p-2xl flex flex-col items-center text-center gap-lg">
+      <span class="w-14 h-14 rounded-full bg-success-surface text-on-success-surface flex items-center justify-center"><i data-lucide="check-circle-2" class="w-8 h-8" aria-hidden="true"></i></span>
+      <h1 class="font-headline text-headline-md text-on-surface">Password Reset Successful</h1>
+      <p class="text-body-md text-text-secondary">Your password has been updated. You can now sign in with your new password.</p>
+      <a href="../auth-login/AuthLogin.html" class="inline-flex items-center justify-center h-11 w-full px-xl rounded bg-primary-dark text-on-primary-dark hover:bg-primary-hover font-label text-label-lg">Back to Sign In</a>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('rp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const p1 = document.getElementById('rp-pw1').value;
+      const p2 = document.getElementById('rp-pw2').value;
+      if (p1.length < 6 || p1 !== p2) {
+        document.getElementById('rp-error').hidden = false;
+        return;
+      }
+      document.getElementById('rp-card').hidden = true;
+      document.getElementById('rp-success').hidden = false;
+    });
+  </script>
+
+
+</body></html>
