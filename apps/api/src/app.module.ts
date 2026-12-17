@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { LoggerModule } from './infrastructure/logger/logger.module';
 import { PrismaModule } from './infrastructure/prisma/prisma.module';
 
 @Module({
@@ -8,6 +9,7 @@ import { PrismaModule } from './infrastructure/prisma/prisma.module';
       isGlobal: true,
     }),
     PrismaModule,
+    LoggerModule,
   ],
   controllers: [],
   providers: [],
