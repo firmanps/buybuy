@@ -1,6 +1,7 @@
 import type { ConfigService } from '@nestjs/config';
 import type { Params } from 'nestjs-pino';
 import { randomUUID } from 'node:crypto';
+import type { IncomingMessage, ServerResponse } from 'node:http';
 
 export function loggerConfig(config: ConfigService): Params {
   const environment = config.get<string>('NODE_ENV', 'development');
@@ -32,12 +33,12 @@ export function loggerConfig(config: ConfigService): Params {
       wrapSerializers: false,
 
       serializers: {
-        req: (req) => ({
+        req: (req: IncomingMessage) => ({
           method: req.method,
           url: req.url?.split('?')[0],
         }),
 
-        res: (res) => ({
+        res: (res: ServerResponse) => ({
           statusCode: res.statusCode,
         }),
       },
