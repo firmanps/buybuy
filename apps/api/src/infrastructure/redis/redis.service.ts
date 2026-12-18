@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import Redis from 'ioredis';
+import { redisConfig } from './redis.config';
 
 @Injectable()
 export class RedisService implements OnModuleInit, OnModuleDestroy {
@@ -13,10 +14,10 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(RedisService.name);
 
   constructor(private readonly configService: ConfigService) {
-    this.redis = new Redis(this.configService.getOrThrow<string>('REDIS_URL'), {
+    this.redis = new Redis({
+      ...redisConfig(this.configService),
       lazyConnect: true,
       maxRetriesPerRequest: 3,
-      connectTimeout: 5000,
       enableOfflineQueue: false,
     });
 
