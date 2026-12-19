@@ -3,6 +3,7 @@ import { Module } from '@nestjs/common';
 import { EMAIL_QUEUE } from './email.constants';
 import { EmailProcessor } from './email.processor';
 import { EmailProducer } from './email.producer';
+import { EmailService } from './email.service';
 
 @Module({
   imports: [
@@ -10,7 +11,7 @@ import { EmailProducer } from './email.producer';
       name: EMAIL_QUEUE,
     }),
   ],
-  providers: [EmailProducer, EmailProcessor],
-  exports: [EmailProducer],
+  providers: [EmailProducer, EmailProcessor, EmailService],
+  exports: [EmailProducer, EmailService],
 })
 export class EmailModule {}

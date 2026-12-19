@@ -1,4 +1,11 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  HttpCode,
+  HttpStatus,
+  Ip,
+  Post,
+} from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 
@@ -7,12 +14,13 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('register')
-  async register(@Body() dto: RegisterDto) {
-    const user = await this.authService.register(dto);
+  @HttpCode(HttpStatus.OK)
+  async register(@Body() dto: RegisterDto, @Ip() ip: string) {
+    const result = await this.authService.register(dto, ip);
 
     return {
-      message: 'Register Berhasil',
-      data: user,
+      message: 'Jika email dapat digunakan, kode verifikasi akan dikirim.',
+      data: result,
     };
   }
 }
