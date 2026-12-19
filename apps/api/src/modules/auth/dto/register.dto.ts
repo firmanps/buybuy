@@ -9,10 +9,10 @@ import {
 
 export class RegisterDto {
   @Transform(({ value }: { value: unknown }) =>
-    typeof value === 'string' ? value.trim().toLowerCase() : value,
+    typeof value === 'string' ? value.trim() : value,
   )
   @IsString()
-  @IsNotEmpty({ message: 'Name wajib diisi' })
+  @IsNotEmpty({ message: 'Nama wajib diisi' })
   @MaxLength(50)
   name: string;
 

@@ -1,0 +1,10 @@
+export const REGISTER_OTP = {
+  LENGTH: 6,
+  TTL: 300,
+  MAX_ATTEMPTS: 5,
+  RESEND_COOLDOWN: 60,
+  IP_LIMIT: 10,
+  IP_WINDOW: 15 * 60,
+  EMAIL_LIMIT: 5,
+  EMAIL_WINDOW: 60 * 60,
+} as const;
